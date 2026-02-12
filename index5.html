@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Rishuu ❤️</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:radial-gradient(circle at top,#ffd1dc,#ff9a9e);
+  font-family:"Segoe UI",sans-serif;
+  overflow:hidden;
+}
+
+/* cinematic fade */
+.scene{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  opacity:0;
+  transition:opacity 1.5s ease;
+  padding:20px;
+}
+
+.scene.active{ opacity:1; }
+
+.card{
+  background:rgba(255,255,255,0.9);
+  padding:45px 30px;
+  border-radius:25px;
+  box-shadow:0 20px 50px rgba(0,0,0,0.15);
+  max-width:360px;
+}
+
+h1{
+  color:#ff4d6d;
+  min-height:80px;
+}
+
+button{
+  border:none;
+  border-radius:14px;
+  padding:12px 26px;
+  font-size:18px;
+  margin:10px;
+  cursor:pointer;
+  transition:0.25s ease;
+}
+
+#yes{ background:#ff4d6d; color:white; }
+#yes:hover{ transform:scale(1.15); }
+
+#no{ background:#ddd; }
+
+/* petals */
+.petal{
+  position:absolute;
+  top:-20px;
+  font-size:18px;
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+  to{ transform:translateY(110vh) rotate(360deg); opacity:0; }
+}
+
+/* glow sparkles */
+.spark{
+  position:absolute;
+  font-size:20px;
+  animation:fade 1.2s ease forwards;
+}
+
+@keyframes fade{
+  from{opacity:1;}
+  to{opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2021/11/25/audio_d8e2f0bdf3.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ===== SCENES ===== -->
+
+<div class="scene active" id="scene1">
+  <div class="card">
+    <h1 id="line1"></h1>
+  </div>
+</div>
+
+<div class="scene" id="scene2">
+  <div class="card">
+    <h1 id="line2"></h1>
+  </div>
+</div>
+
+<div class="scene" id="scene3">
+  <div class="card">
+    <h1>Rishuu… will you be my Valentine? ❤️</h1>
+    <button id="yes">Yes 💖</button>
+    <button id="no">No 🙈</button>
+  </div>
+</div>
+
+<script>
+const music = document.getElementById("music");
+
+/* play music on first tap */
+document.body.addEventListener("click", ()=>{
+  music.play().catch(()=>{});
+},{once:true});
+
+/* ===== typing effect ===== */
+function typeText(el, text, speed=60){
+  let i=0;
+  function t(){
+    if(i<text.length){
+      el.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(t,speed);
+    }
+  }
+  t();
+}
+
+/* ===== scene flow ===== */
+typeText(line1,"Some people come quietly… ✨");
+
+setTimeout(()=>{
+  scene1.classList.remove("active");
+  scene2.classList.add("active");
+  typeText(line2,"…and slowly become something special. ❤️");
+},3500);
+
+setTimeout(()=>{
+  scene2.classList.remove("active");
+  scene3.classList.add("active");
+},7000);
+
+/* ===== buttons ===== */
+let size=18;
+
+no.onclick=()=>{
+  size+=14;
+  yes.style.fontSize=size+"px";
+  yes.style.padding=(size/1.4)+"px "+(size*1.5)+"px";
+
+  const x=Math.random()*260-130;
+  const y=Math.random()*260-130;
+  no.style.transform=`translate(${x}px,${y}px)`;
+};
+
+yes.onclick=finalScene;
+
+/* ===== final cinematic confession ===== */
+function finalScene(){
+  document.body.innerHTML=`
+  <div class="scene active">
+    <div class="card">
+      <h1>Rishuu ❤️</h1>
+      <p style="font-size:22px">
+        I don’t promise a perfect story…  
+        but I promise real care, real respect,  
+        and a heart that will always wish you happiness. ✨
+      </p>
+      <p style="font-size:20px">
+        Thank you for being in my life.  
+        This moment… means more than words. 💌
+      </p>
+    </div>
+  </div>
+  `;
+  fireworks();
+}
+
+/* ===== petals ===== */
+setInterval(()=>{
+  const p=document.createElement("div");
+  p.className="petal";
+  p.innerHTML="🌸";
+  p.style.left=Math.random()*100+"vw";
+  p.style.animationDuration=(Math.random()*3+4)+"s";
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),7000);
+},300);
+
+/* ===== spark fireworks ===== */
+function fireworks(){
+  setInterval(()=>{
+    const s=document.createElement("div");
+    s.className="spark";
+    s.innerHTML="✨";
+    s.style.left=Math.random()*100+"vw";
+    s.style.top=Math.random()*100+"vh";
+    s.style.fontSize=(Math.random()*20+18)+"px";
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),1200);
+  },150);
+}
+</script>
+
+</body>
+</html>
